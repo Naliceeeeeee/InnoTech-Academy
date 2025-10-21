@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>InnoTech Academy — Fun Holiday Learning for Kids</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue-700: #0b6df0;
+      --blue-500: #063666;
+      --blue-300: #043e77;
+      --bg: #ffffff;
+      --muted: #6b7280;
+      --radius: 14px;
+      --max-width: 1100px;
+      font-family: Inter, system-ui, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; scroll-behavior: smooth; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: #0b1b2b;
+      line-height: 1.45;
+    }
+
+    header {
+      width: 100%;
+      position: relative;
+      background: var(--blue-700);
+      color: white;
+      padding: 16px 0;
+    }
+
+    .nav-container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .site-title {
+      font-weight: 700;
+      font-size: 18px;
+      color: white;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: white;
+      font-weight: 500;
+      transition: opacity 0.3s;
+    }
+
+    nav a:hover {
+      opacity: 0.7;
+    }
+
+    /* Slider */
+    .slider-container {
+      position: relative;
+      overflow: hidden;
+      margin: 0 auto 40px auto;
+      border-radius: 12px;
+      max-width: 100%;
+    }
+
+    .slides {
+      display: flex;
+      transition: transform 0.7s ease-in-out;
+    }
+
+    .slide {
+      min-width: 100%;
+      height: 420px;
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+      padding: 20px;
+      text-align: center;
+    }
+
+    .slide h1 {
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+
+    .slide p {
+      font-size: 18px;
+      max-width: 600px;
+    }
+
+    .slider-nav {
+      position: absolute;
+      top: 50%;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      transform: translateY(-50%);
+    }
+
+    .slider-btn {
+      background: var(--blue-700);
+      border: none;
+      color: white;
+      font-size: 22px;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Features */
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .feature {
+      padding: 20px;
+      border-radius: 12px;
+      background: #f8faff;
+      text-align: center;
+      color: #0b1b2b;
+      border: 1px solid #e0eaff;
+    }
+
+    .feature h4 {
+      margin: 10px 0 6px;
+      color: var(--blue-700);
+    }
+
+    .feature p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* CTA */
+    .cta-section {
+      text-align: center;
+      padding: 60px 20px;
+      background: var(--blue-700);
+      color: white;
+      border-radius: 12px;
+      margin-top: 50px;
+    }
+
+    .cta-section h2 {
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+
+    .cta-section p {
+      font-size: 18px;
+      margin-bottom: 20px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cta-btn {
+      background: white;
+      color: var(--blue-700);
+      font-weight: 600;
+      padding: 14px 28px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+
+    .cta-btn:hover {
+      background: var(--blue-700);
+      color: white;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--blue-700);
+      color: white;
+      padding: 28px 0;
+      width: 100%;
+    }
+
+    footer .footer-container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    @media (max-width: 560px) {
+      .slide {
+        height: 260px;
+      }
+
+      .slide h1 {
+        font-size: 24px;
+      }
+
+      nav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <div class="brand">
+        <div>
+          <div class="site-title">InnoTech Academy</div>
+          <div style="font-size:12px;color:#e0eaff">Apps • AI • Graphics</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#learning">Learning</a>
+        <a href="#news">News & Events</a>
+        <a href="#involved">Get Involved</a>
+        <a href="http://www.appinventor.mit.edu/explore/resources.html">Resources</a>
+        <a href="#contact">Contact</a>
+        <a href="https://community.appinventor.mit.edu/">community</a>
+      </nav>
+    </div>
+  </header>
+
+  <section id="slider" class="slider-container">
+    <div class="slides">
+      <div class="slide" style="background-image:url('20-Fun-Easy-Ways-to-Get-Kids-Coding-for-Hour-of-Code-680x450-v2.jpg');">
+        <h1>Turn Holidays into Tech Adventures!</h1>
+        <p>Instead of roaming around, kids can spend holidays creating apps, exploring AI, and making fun digital art at InnoTech Academy!</p>
+      </div>
+      <div class="slide" style="background-image:url('kids-learning-to-code-768x632.png');">
+        <h1>Build Real Apps with App Inventor</h1>
+        <p>Kids create their own mobile games and tools — fun, interactive, and empowering.</p>
+      </div>
+      <div class="slide" style="background-image:url('Scratch_Expert_Track_opt.jpg');">
+        <h1>Play, Learn, and Compete</h1>
+        <p>Join our creative challenges and win exciting digital prizes while learning!</p>
+      </div>
+      <div class="slide" style="background-image:url('Untitled-design-2021-10-12T121441.053-650x322.jpg');">
+        <h1>Design Like a Pro</h1>
+        <p>Kids explore art and creativity through digital drawing, logos, and animation.</p>
+      </div>
+      <div class="slide" style="background-image:url('coding-for-kids.png');">
+        <h1>Discover AI Magic</h1>
+        <p>From chatbots to smart tools, kids experience the power of artificial intelligence hands-on.</p>
+      </div>
+    </div>
+    <div class="slider-nav">
+      <button class="slider-btn" id="prev">‹</button>
+      <button class="slider-btn" id="next">›</button>
+    </div>
+  </section>
+
+  <main class="container">
+    <section id="courses">
+      <h2 style="color:var(--blue-700)">Why Kids Love InnoTech Academy</h2>
+      <div class="features">
+        <div class="feature"><h4>Game Building</h4><p>Create your own adventure and puzzle games — then play them with friends!</p></div>
+        <div class="feature"><h4>AI Playground</h4><p>Train AI to recognize your drawings, voices, or actions in a safe, fun way.</p></div>
+        <div class="feature"><h4>Creative Design</h4><p>Use digital art tools to make stickers, characters, and logos you’ll be proud of.</p></div>
+        <div class="feature"><h4>App Building</h4><p>Use MIT App Inventor to create useful mobile apps with cool features!</p></div>
+        <div class="feature"><h4>Fun Competitions</h4><p>Join coding and design contests and earn badges, certificates, and rewards!</p></div>
+        <div class="feature"><h4>Holiday Learning Camps</h4><p>Spend your holidays learning something exciting instead of getting bored.</p></div>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <h2>Make This Holiday Count!</h2>
+      <p>InnoTech Academy offers engaging tech programs for curious kids. Instead of spending holidays wandering around, they’ll be exploring creativity, teamwork, and problem-solving — all while having fun!</p>
+      <a href="Call:+256753436748" class="cta-btn">Enroll Your Child Today</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-container">
+      <div>
+        <div style="font-weight:700">InnoTech Academy</div>
+        <div style="font-size:12px;color:#dbe9ff">© 2025 InnoTech Academy</div>
+      </div>
+      <div style="color:#dbe9ff;font-size:14px">Contact us: innotechacademy.sc.co@gmail.com
+        <br>Phone: +256753436748
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const slides = document.querySelector('.slides');
+    const slideCount = document.querySelectorAll('.slide').length;
+    let index = 0;
+    document.getElementById('next').onclick = () => {
+      index = (index + 1) % slideCount;
+      slides.style.transform = `translateX(-${index * 100}%)`;
+    };
+    document.getElementById('prev').onclick = () => {
+      index = (index - 1 + slideCount) % slideCount;
+      slides.style.transform = `translateX(-${index * 100}%)`;
+    };
+  </script>
+
+</body>
+</html>
